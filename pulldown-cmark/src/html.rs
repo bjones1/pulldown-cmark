@@ -135,13 +135,13 @@ where
                     self.write_newline()?;
                 }
                 HardBreak => {
-                    self.write("<br />\n")?;
+                    self.write("<br />")?;
                 }
                 Rule => {
                     if self.end_newline {
-                        self.write("<hr />\n")?;
+                        self.write("<hr />")?;
                     } else {
-                        self.write("\n<hr />\n")?;
+                        self.write("<hr />")?;
                     }
                 }
                 FootnoteReference(name) => {
@@ -154,10 +154,10 @@ where
                     self.write("</a></sup>")?;
                 }
                 TaskListMarker(true) => {
-                    self.write("<input disabled=\"\" type=\"checkbox\" checked=\"\"/>\n")?;
+                    self.write("<input disabled=\"\" type=\"checkbox\" checked=\"\"/>")?;
                 }
                 TaskListMarker(false) => {
-                    self.write("<input disabled=\"\" type=\"checkbox\"/>\n")?;
+                    self.write("<input disabled=\"\" type=\"checkbox\"/>")?;
                 }
             }
         }
@@ -172,7 +172,7 @@ where
                 if self.end_newline {
                     self.write("<p>")
                 } else {
-                    self.write("\n<p>")
+                    self.write("<p>")
                 }
             }
             Tag::Heading {
@@ -184,7 +184,7 @@ where
                 if self.end_newline {
                     self.write("<")?;
                 } else {
-                    self.write("\n<")?;
+                    self.write("<")?;
                 }
                 write!(&mut self.writer, "{}", level)?;
                 if let Some(id) = id {
@@ -256,9 +256,9 @@ where
                     },
                 };
                 if self.end_newline {
-                    self.write(&format!("<blockquote{}>\n", class_str))
+                    self.write(&format!("<blockquote{}>", class_str))
                 } else {
-                    self.write(&format!("\n<blockquote{}>\n", class_str))
+                    self.write(&format!("<blockquote{}>", class_str))
                 }
             }
             Tag::CodeBlock(info) => {
@@ -301,53 +301,53 @@ where
             }
             Tag::List(Some(1)) => {
                 if self.end_newline {
-                    self.write("<ol>\n")
+                    self.write("<ol>")
                 } else {
-                    self.write("\n<ol>\n")
+                    self.write("<ol>")
                 }
             }
             Tag::List(Some(start)) => {
                 if self.end_newline {
                     self.write("<ol start=\"")?;
                 } else {
-                    self.write("\n<ol start=\"")?;
+                    self.write("<ol start=\"")?;
                 }
                 write!(&mut self.writer, "{}", start)?;
-                self.write("\">\n")
+                self.write("\">")
             }
             Tag::List(None) => {
                 if self.end_newline {
-                    self.write("<ul>\n")
+                    self.write("<ul>")
                 } else {
-                    self.write("\n<ul>\n")
+                    self.write("<ul>")
                 }
             }
             Tag::Item => {
                 if self.end_newline {
                     self.write("<li>")
                 } else {
-                    self.write("\n<li>")
+                    self.write("<li>")
                 }
             }
             Tag::DefinitionList => {
                 if self.end_newline {
-                    self.write("<dl>\n")
+                    self.write("<dl>")
                 } else {
-                    self.write("\n<dl>\n")
+                    self.write("<dl>")
                 }
             }
             Tag::DefinitionListTitle => {
                 if self.end_newline {
                     self.write("<dt>")
                 } else {
-                    self.write("\n<dt>")
+                    self.write("<dt>")
                 }
             }
             Tag::DefinitionListDefinition => {
                 if self.end_newline {
                     self.write("<dd>")
                 } else {
-                    self.write("\n<dd>")
+                    self.write("<dd>")
                 }
             }
             Tag::Subscript => self.write("<sub>"),
@@ -403,7 +403,7 @@ where
                 if self.end_newline {
                     self.write("<div class=\"footnote-definition\" id=\"")?;
                 } else {
-                    self.write("\n<div class=\"footnote-definition\" id=\"")?;
+                    self.write("<div class=\"footnote-definition\" id=\"")?;
                 }
                 escape_html(&mut self.writer, &name)?;
                 self.write("\"><sup class=\"footnote-definition-label\">")?;
@@ -423,22 +423,22 @@ where
         match tag {
             TagEnd::HtmlBlock => {}
             TagEnd::Paragraph => {
-                self.write("</p>\n")?;
+                self.write("</p>")?;
             }
             TagEnd::Heading(level) => {
                 self.write("</")?;
                 write!(&mut self.writer, "{}", level)?;
-                self.write(">\n")?;
+                self.write(">")?;
             }
             TagEnd::Table => {
-                self.write("</tbody></table>\n")?;
+                self.write("</tbody></table>")?;
             }
             TagEnd::TableHead => {
-                self.write("</tr></thead><tbody>\n")?;
+                self.write("</tr></thead><tbody>")?;
                 self.table_state = TableState::Body;
             }
             TagEnd::TableRow => {
-                self.write("</tr>\n")?;
+                self.write("</tr>")?;
             }
             TagEnd::TableCell => {
                 match self.table_state {
@@ -452,34 +452,34 @@ where
                 self.table_cell_index += 1;
             }
             TagEnd::BlockQuote(_) => {
-                self.write("</blockquote>\n")?;
+                self.write("</blockquote>")?;
             }
             TagEnd::CodeBlock => {
-                self.write("</code></pre>\n")?;
+                self.write("</code></pre>")?;
             }
             TagEnd::ContainerBlock(Spoiler) => {
-                self.write("</details>\n")?;
+                self.write("</details>")?;
             }
             TagEnd::ContainerBlock(Default) => {
-                self.write("</div>\n")?;
+                self.write("</div>")?;
             }
             TagEnd::List(true) => {
-                self.write("</ol>\n")?;
+                self.write("</ol>")?;
             }
             TagEnd::List(false) => {
-                self.write("</ul>\n")?;
+                self.write("</ul>")?;
             }
             TagEnd::Item => {
-                self.write("</li>\n")?;
+                self.write("</li>")?;
             }
             TagEnd::DefinitionList => {
-                self.write("</dl>\n")?;
+                self.write("</dl>")?;
             }
             TagEnd::DefinitionListTitle => {
-                self.write("</dt>\n")?;
+                self.write("</dt>")?;
             }
             TagEnd::DefinitionListDefinition => {
-                self.write("</dd>\n")?;
+                self.write("</dd>")?;
             }
             TagEnd::Emphasis => {
                 self.write("</em>")?;
@@ -501,7 +501,7 @@ where
             }
             TagEnd::Image => (), // shouldn't happen, handled in start
             TagEnd::FootnoteDefinition => {
-                self.write("</div>\n")?;
+                self.write("</div>")?;
             }
             TagEnd::MetadataBlock(_) => {
                 self.in_non_writing_block = false;
